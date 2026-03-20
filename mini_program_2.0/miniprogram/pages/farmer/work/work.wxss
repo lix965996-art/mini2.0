@@ -1,0 +1,290 @@
+/* pages/farmer/work/work.wxss */
+page {
+  background: #F5F5F5;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 0 24rpx 24rpx;
+}
+
+/* 头部区域 */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.greeting-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.farm-name {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.weather-text {
+  font-size: 28rpx;
+  color: #666666;
+  margin-right: 8rpx;
+}
+
+.logout-btn {
+  padding: 8rpx 20rpx;
+  background: #F5F5F5;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666666;
+  transition: all 0.2s;
+}
+
+.logout-btn:active {
+  background: #E8E8E8;
+}
+
+/* 数据统计卡片 */
+.stats-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #F0F0F0;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 快捷功能卡片 */
+.quick-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  transition: opacity 0.2s;
+}
+
+.quick-item:active {
+  opacity: 0.6;
+}
+
+.quick-icon {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 44rpx;
+}
+
+.quick-text {
+  font-size: 24rpx;
+  color: #333333;
+  text-align: center;
+}
+
+/* 内容卡片 */
+.content-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.card-more {
+  font-size: 26rpx;
+  color: #007AFF;
+}
+
+/* 订单列表 */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  transition: opacity 0.2s;
+}
+
+.order-item:active {
+  opacity: 0.7;
+}
+
+.order-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.order-customer {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.order-product {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #CCCCCC;
+  margin-top: 4rpx;
+}
+
+.order-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.order-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.order-status {
+  font-size: 22rpx;
+  color: #FF9500;
+  padding: 6rpx 16rpx;
+  background: #FFF3E0;
+  border-radius: 6rpx;
+  margin-top: 8rpx;
+}
+
+.order-status.completed {
+  color: #4CAF50;
+  background: #E8F5E9;
+}
+
+/* 任务列表 */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  transition: opacity 0.2s;
+}
+
+.task-item:active {
+  opacity: 0.7;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.task-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.task-area {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.task-priority {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+}
+
+.task-priority.high {
+  color: #F44336;
+  background: #FFEBEE;
+}
+
+.task-priority.medium {
+  color: #FF9800;
+  background: #FFF3E0;
+}

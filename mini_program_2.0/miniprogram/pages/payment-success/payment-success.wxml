@@ -1,0 +1,104 @@
+<!--pages/payment-success/payment-success.wxml 支付成功页面-->
+<!--Task 4: 支付成功反馈 - 巨大绿色对勾 + 云喇叭提示-->
+<view class="container">
+  <!-- 巨大的绿色对勾成功图标 -->
+  <view class="success-hero">
+    <view class="success-circle">
+      <view class="checkmark"></view>
+    </view>
+    <text class="success-title">支付成功！</text>
+    <text class="success-subtitle">请向农户出示此页面即可离开</text>
+  </view>
+
+  <!-- 云喇叭播报提示 -->
+  <view class="speaker-notification">
+    <view class="speaker-icon-wrap">
+      <image class="speaker-icon" src="/images/tips.png" mode="aspectFit"></image>
+    </view>
+    <view class="speaker-content">
+      <text class="speaker-title">农户已收到语音播报</text>
+      <text class="speaker-message">"微信支付到账 {{amount}} 元"</text>
+    </view>
+  </view>
+
+  <!-- 交易详情卡片 -->
+  <view class="transaction-card card">
+    <view class="card-header">
+      <text class="card-title">交易详情</text>
+      <text class="payment-time">{{paymentTime}}</text>
+    </view>
+
+    <view class="transaction-info">
+      <view class="info-row">
+        <text class="info-label">农户</text>
+        <text class="info-value">{{farm.farmName || farm.farmerName}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">农产品</text>
+        <text class="info-value">{{farm.cropName}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">重量</text>
+        <text class="info-value">{{weight}} {{farm.unit || '斤'}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">单价</text>
+        <text class="info-value">¥{{farm.price || 3.5}}/{{farm.unit || '斤'}}</text>
+      </view>
+
+      <view class="info-row total-row">
+        <text class="info-label">支付金额</text>
+        <text class="info-value total-amount">¥{{amount}}</text>
+      </view>
+    </view>
+
+    <!-- 省钱提示 -->
+    <view class="saving-banner">
+      <image class="saving-icon" src="/images/tips.png" mode="aspectFit"></image>
+      <text class="saving-text">直提模式为您节省物流费约 <text class="highlight">¥{{savingFee}}</text></text>
+    </view>
+  </view>
+
+  <!-- 环保贡献卡片 -->
+  <view class="eco-card card">
+    <view class="eco-header">
+      <image class="eco-icon" src="/images/tips.png" mode="aspectFit"></image>
+      <view class="eco-info">
+        <text class="eco-title">您已减少碳排放约 {{carbonReduction}}kg!</text>
+        <text class="eco-desc">通过产地直提，减少了中间物流环节</text>
+      </view>
+    </view>
+    
+    <view class="medal-section">
+      <view class="medal-item">
+        <view class="medal-badge green">🌱</view>
+        <text class="medal-name">助农先锋</text>
+      </view>
+      <view class="medal-item">
+        <view class="medal-badge blue">🌍</view>
+        <text class="medal-name">环保达人</text>
+      </view>
+      <view class="medal-item">
+        <view class="medal-badge orange">⭐</view>
+        <text class="medal-name">省钱高手</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-outline" bindtap="goToHome">返回首页</button>
+    <button class="btn btn-primary" bindtap="goToProfile">查看订单</button>
+  </view>
+
+  <!-- 分享提示 -->
+  <view class="share-tip">
+    <text>分享给好友，一起体验产地直提的乐趣</text>
+    <button class="share-btn" open-type="share">
+      <text>分享给好友</text>
+    </button>
+  </view>
+</view>

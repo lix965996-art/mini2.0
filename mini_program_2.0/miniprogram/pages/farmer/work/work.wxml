@@ -1,0 +1,99 @@
+<view class="container">
+  <!-- 头部信息区 -->
+  <view class="header-section">
+    <view class="greeting">
+      <text class="greeting-text">你好, {{userInfo.nickname || '农场主'}}</text>
+      <text class="farm-name">{{userInfo.farmName || '我的农场'}}</text>
+    </view>
+    <view class="header-actions">
+      <text class="weather-text">{{weatherInfo.temp}}°</text>
+      <view class="logout-btn" bindtap="handleLogout">
+        <text>退出</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日数据卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">￥{{todayStats.revenue}}</text>
+      <text class="stat-label">今日营收</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{todayStats.orders}}</text>
+      <text class="stat-label">订单数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{todayStats.pending}}</text>
+      <text class="stat-label">待处理</text>
+    </view>
+  </view>
+
+  <!-- 快捷功能卡片 -->
+  <view class="quick-card">
+    <view 
+      class="quick-item" 
+      wx:for="{{quickActions}}" 
+      wx:key="id"
+      data-type="{{item.id}}"
+      bindtap="handleAction">
+      <view class="quick-icon">
+        <text>{{item.icon}}</text>
+      </view>
+      <text class="quick-text">{{item.text}}</text>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="content-card">
+    <view class="card-header">
+      <text class="card-title">最近订单</text>
+      <text class="card-more" bindtap="viewAllOrders">查看全部 ›</text>
+    </view>
+    <view class="order-list">
+      <view 
+        class="order-item" 
+        wx:for="{{recentOrders}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="viewOrder">
+        <view class="order-left">
+          <text class="order-customer">{{item.customer}}</text>
+          <text class="order-product">{{item.product}}</text>
+          <text class="order-time">{{item.time}}</text>
+        </view>
+        <view class="order-right">
+          <text class="order-amount">￥{{item.amount}}</text>
+          <view class="order-status {{item.status === 'completed' ? 'completed' : ''}}">
+            {{item.status === 'completed' ? '已完成' : '待处理'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日任务 -->
+  <view class="content-card">
+    <view class="card-header">
+      <text class="card-title">今日任务</text>
+    </view>
+    <view class="task-list">
+      <view 
+        class="task-item" 
+        wx:for="{{farmTasks}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="handleTask">
+        <view class="task-info">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-area">{{item.area}} · {{item.deadline}}前</text>
+        </view>
+        <view class="task-priority {{item.priority}}">
+          {{item.priority === 'high' ? '紧急' : '普通'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,515 @@
+/* pages/index/index.wxss */
+/* Task 5 Refinement: 首页 UI 精修 - iOS 科技农业风格 (Final Polish) */
+
+page {
+  /* 1. 配色与质感重构 */
+  --primary-green: #4CAF50;      /* 活力青 - 主按钮/强调 */
+  --mint-green: #6FCF97;         /* 薄荷绿 - 辅助 */
+  --mint-light: #E8F5E9;         /* 浅薄荷 - 选中态背景 */
+  --glass-bg: rgba(255, 255, 255, 0.9); /* 提高不透明度，增强白底感 */
+  --bg-gray: #F2F2F7;            /* iOS 系统背景灰 */
+  --text-main: #1C1C1E;          /* 纯黑强调清晰度 */
+  --text-sub: #8E8E93;           /* SF Gray */
+  
+  /* 投影系统 - 柔和浮动感 */
+  --shadow-float: 0 8rpx 24rpx rgba(0, 0, 0, 0.08); /* 悬浮组件投影 */
+  --shadow-card: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);   /* 卡片投影 */
+  
+  /* 圆角系统 */
+  --radius-capsule: 50rpx;       /* 胶囊圆角 (25px) */
+  --radius-sheet: 40rpx;         /* Sheet 顶部圆角 (20px) */
+  --radius-thumb: 16rpx;         /* 图片圆角 */
+  
+  background-color: transparent; /* 透明背景让地图完全显示 */
+  height: 100vh;
+  overflow: hidden;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 1. 地图层 - 作为沉浸式背景 */
+.fullscreen-map {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* 2. 顶部悬浮胶囊栏 (Header) - 去背景化 */
+.header-glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent; /* 彻底移除背景 */
+}
+
+.capsule-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  pointer-events: auto;
+}
+
+/* 搜索框 - 全圆角胶囊 */
+.search-box {
+  flex: 1;
+  height: 88rpx;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px); /* 模拟 iOS 毛玻璃 */
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-capsule);
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  box-shadow: var(--shadow-float); /* 柔和阴影体现浮动感 */
+  margin-right: 24rpx;
+  border: none; /* 去掉硬边框 */
+  transition: all 0.3s ease;
+}
+
+.search-box:active {
+  background: #ffffff;
+  transform: scale(0.99);
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.5;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text-main);
+  height: 100%;
+  font-weight: 400;
+}
+
+.placeholder-text {
+  color: var(--text-sub);
+  font-weight: 300;
+}
+
+/* 定位按钮 - 胶囊/圆形 */
+.location-btn-glass {
+  width: 88rpx;
+  height: 88rpx;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-float);
+  border: none; /* 去掉硬边框 */
+}
+
+.location-btn-glass:active {
+  transform: scale(0.95);
+}
+
+.location-icon {
+  width: 40rpx;
+  height: 40rpx;
+  opacity: 0.8;
+  filter: hue-rotate(120deg) saturate(1.5) brightness(0.8);
+}
+
+/* 3. 底部悬浮列表 (Bottom Sheet) */
+.bottom-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  border-top-left-radius: var(--radius-sheet);
+  border-top-right-radius: var(--radius-sheet);
+  box-shadow: 0 -10rpx 40rpx rgba(0, 0, 0, 0.08);
+  z-index: 200;
+  transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  flex-direction: column;
+  /* padding-bottom: 100rpx; 留出 tabBar 的高度 */
+}
+
+/* Sheet 高度 */
+.sheet-half {
+  height: 60vh;
+}
+.sheet-min {
+  height: 25vh;
+}
+.sheet-full {
+  height: 92vh;
+}
+
+/* 拖拽手柄 */
+.sheet-handle-area {
+  width: 100%;
+  height: 48rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 8rpx;
+  background-color: #E0E0E0;
+  border-radius: 4rpx;
+}
+
+/* 内容区域 */
+.sheet-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+}
+
+/* 农场列表视图 */
+.farm-list-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* 列表头部 */
+.list-header {
+  padding: 8rpx 40rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.list-title {
+  font-size: 36rpx;
+  font-weight: 600; /* Semi-bold */
+  color: var(--text-main);
+  letter-spacing: -0.5rpx;
+}
+
+/* 筛选标签 */
+.sort-tabs {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sort-item {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  background-color: #F2F2F7;
+  padding: 10rpx 24rpx;
+  border-radius: 30rpx;
+  font-weight: 400;
+  transition: all 0.2s ease;
+}
+
+.sort-item.active {
+  background-color: var(--mint-light);
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+/* 列表滚动 */
+.list-scroll {
+  flex: 1;
+  min-height: 200rpx;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+
+/* 列表项 (Item) - 极简风格 */
+.list-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  position: relative;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 图片 - 正方形圆角 */
+.list-thumb {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: var(--radius-thumb);
+  background-color: #F2F2F7;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.list-info {
+  flex: 1;
+  padding-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 2rpx;
+  padding-bottom: 2rpx;
+}
+
+.list-row-1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.list-name {
+  font-size: 32rpx;
+  font-weight: 600; /* Semi-bold */
+  color: var(--text-main);
+  flex: 1;
+  margin-right: 16rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 距离 - 细字体，浅灰 */
+.list-dist {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  font-weight: 300;
+  background-color: #F2F2F7;
+  padding: 6rpx 14rpx;
+  border-radius: 12rpx;
+}
+
+.list-crop {
+  font-size: 26rpx;
+  color: var(--text-sub);
+  margin-top: 8rpx;
+  font-weight: 400;
+}
+
+.list-row-3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 16rpx;
+}
+
+/* 价格 - 细字体 (按要求) 或 适中 */
+.list-price {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: var(--primary-green);
+}
+
+.list-price .small {
+  font-size: 22rpx;
+  font-weight: 300;
+  color: var(--text-sub);
+  margin-left: 4rpx;
+}
+
+/* 极简导航箭头 */
+.list-nav-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background-color: #F9F9F9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-nav-btn image {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.4;
+}
+
+/* 详情页视图 */
+.farm-detail-view {
+  padding: 0 40rpx 40rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header {
+  margin-bottom: 32rpx;
+}
+
+.detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.detail-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.detail-close {
+  width: 60rpx;
+  height: 60rpx;
+  background: #F2F2F7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-close image {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.5;
+}
+
+.detail-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-cover {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 32rpx;
+  margin-bottom: 40rpx;
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+.detail-info {
+  margin-bottom: 40rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #F2F2F7;
+}
+
+.info-item .label {
+  font-size: 30rpx;
+  color: var(--text-sub);
+  font-weight: 300;
+}
+
+.info-item .value {
+  font-size: 32rpx;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: auto;
+}
+
+.detail-actions button {
+  flex: 1;
+  height: 100rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: none;
+}
+
+.btn-glass {
+  background-color: #F2F2F7;
+  color: var(--primary-green);
+}
+
+.btn-primary {
+  background: var(--primary-green);
+  color: white;
+  box-shadow: 0 8rpx 20rpx rgba(76, 175, 80, 0.3);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  padding-top: 100rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.3;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: var(--text-sub);
+}
+
+/* 快捷入口悬浮按钮 */
+.quick-actions {
+  position: absolute;
+  right: 32rpx;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24rpx;
+  box-shadow: var(--shadow-float);
+  transition: all 0.2s ease;
+}
+
+.quick-btn:active {
+  transform: scale(0.95);
+  background: #fff;
+}
+
+.quick-btn image {
+  width: 36rpx;
+  height: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.quick-btn text {
+  font-size: 18rpx;
+  color: var(--primary-green);
+  font-weight: 500;
+}

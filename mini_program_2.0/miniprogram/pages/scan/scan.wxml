@@ -1,0 +1,135 @@
+<!--pages/scan/scan.wxml 扫码支付页面-->
+<view class="container">
+  <!-- 扫码区域 -->
+  <view class="scan-area {{scanning ? 'scanning' : ''}}" bindtap="startScan">
+    <view class="scan-border">
+      <view class="scan-line" wx:if="{{scanning}}"></view>
+      <view class="scan-corners">
+        <view class="corner corner-top-left"></view>
+        <view class="corner corner-top-right"></view>
+        <view class="corner corner-bottom-left"></view>
+        <view class="corner corner-bottom-right"></view>
+      </view>
+      <view class="scan-content" wx:if="{{!scanning}}">
+        <image class="scan-icon" src="/images/scan-big.png" mode="aspectFit"></image>
+        <text class="scan-text">点击扫描农户码支付</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付表单 (扫码后显示) -->
+  <view class="payment-form card" wx:if="{{scannedFarm}}">
+    <view class="farm-info">
+      <view class="farm-header">
+        <text class="farm-name">{{scannedFarm.farmerName}}</text>
+        <text class="crop-name">{{scannedFarm.cropName}}</text>
+      </view>
+      <view class="farm-price">
+        <text>单价: </text>
+        <text class="price">¥{{scannedFarm.price}}<text class="unit">/{{scannedFarm.unit}}</text></text>
+      </view>
+    </view>
+
+    <view class="form-divider"></view>
+
+    <!-- 重量输入 -->
+    <view class="weight-input">
+      <text class="weight-label">实际重量 ({{scannedFarm.unit}})</text>
+      
+      <view class="weight-control">
+        <view class="weight-btn minus {{actualWeight <= 1 ? 'disabled' : ''}}" bindtap="decreaseWeight">
+          <text>-</text>
+        </view>
+        <input class="weight-value" type="digit" value="{{actualWeight}}" bindinput="onWeightInput" />
+        <view class="weight-btn plus" bindtap="increaseWeight">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 总价计算 -->
+    <view class="total-calculation">
+      <text class="total-label">应付金额</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+
+    <!-- 省钱提示 -->
+    <view class="saving-tip">
+      <image class="saving-icon" src="/images/saving.png" mode="aspectFit"></image>
+      <text class="saving-text">直提模式为您节省物流费约 ¥{{savingFee}}</text>
+    </view>
+
+    <!-- 支付按钮 -->
+    <view class="payment-action">
+      <button class="btn btn-primary btn-payment" bindtap="processPayment">立即支付</button>
+    </view>
+
+    <!-- 温馨提示 -->
+    <view class="payment-tips">
+      <text>温馨提示：</text>
+      <text>1. 请核对农户信息和实际重量</text>
+      <text>2. 支付成功后农户将收到语音播报</text>
+    </view>
+  </view>
+
+  <!-- 最近交易记录 -->
+  <view class="recent-payments card" wx:if="{{recentPayments.length > 0 && !scannedFarm}}">
+    <view class="section-title">
+      <text>最近交易记录</text>
+    </view>
+
+    <view class="payment-list">
+      <view class="payment-item" wx:for="{{recentPayments}}" wx:key="id">
+        <view class="payment-info">
+          <text class="payment-farm">{{item.farmName}}</text>
+          <text class="payment-crop">{{item.cropName}}</text>
+          <text class="payment-date">{{item.dateTime}}</text>
+        </view>
+        <view class="payment-amount">
+          <text>¥{{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用帮助 -->
+  <view class="help-section card" wx:if="{{!scannedFarm}}">
+    <view class="section-title">
+      <text>如何使用扫码支付</text>
+    </view>
+
+    <view class="help-steps">
+      <view class="help-step">
+        <view class="step-num">1</view>
+        <view class="step-content">
+          <text class="step-title">到达农场后</text>
+          <text class="step-desc">找到农户墙上的"帮帮农"收款码</text>
+        </view>
+      </view>
+
+      <view class="help-step">
+        <view class="step-num">2</view>
+        <view class="step-content">
+          <text class="step-title">扫描二维码</text>
+          <text class="step-desc">点击上方扫码区域进行扫描</text>
+        </view>
+      </view>
+
+      <view class="help-step">
+        <view class="step-num">3</view>
+        <view class="step-content">
+          <text class="step-title">确认交易信息</text>
+          <text class="step-desc">输入实际拉货重量，核对金额</text>
+        </view>
+      </view>
+
+      <view class="help-step">
+        <view class="step-num">4</view>
+        <view class="step-content">
+          <text class="step-title">完成支付</text>
+          <text class="step-desc">农户将收到语音到账提醒</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

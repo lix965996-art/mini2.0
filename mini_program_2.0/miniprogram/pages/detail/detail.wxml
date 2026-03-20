@@ -1,0 +1,208 @@
+<!--pages/detail/detail.wxml 农场详情页-->
+<view class="container">
+  <!-- 顶部轮播图（农场实拍） -->
+  <swiper class="farm-gallery" indicator-dots="{{true}}" autoplay="{{true}}" circular="{{true}}" interval="3000">
+    <swiper-item wx:for="{{farm.images || farm.gallery}}" wx:key="*this">
+      <image class="gallery-image" src="{{item}}" mode="aspectFill"></image>
+    </swiper-item>
+    <!-- 默认图片（无图时显示） -->
+    <swiper-item wx:if="{{!farm.images && !farm.gallery}}">
+      <image class="gallery-image" src="/images/crop1.png" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 农场基本信息卡片 -->
+  <view class="farm-info-card card">
+    <view class="farm-header">
+      <view class="farm-title-row">
+        <text class="farm-name">{{farm.farmName || farm.farmerName}}</text>
+        <text class="distance-tag">{{farm.distanceText || '计算中...'}}</text>
+      </view>
+      <view class="tags" wx:if="{{farm.tags && farm.tags.length > 0}}">
+        <text class="tag tag-green" wx:for="{{farm.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 新增：农场实况入口 -->
+    <view class="live-status-bar" bindtap="goToFarmFeed">
+      <view class="live-left">
+        <view class="live-dot"></view>
+        <text class="live-text">实时监控 & 生长日记</text>
+      </view>
+      <view class="live-right">
+        <text class="live-action">查看</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="farm-address" bindtap="openLocation">
+      <image class="address-icon" src="/images/location.png" mode="aspectFit"></image>
+      <text class="address-text">{{farm.address}}</text>
+      <text class="address-action">点击查看</text>
+    </view>
+  </view>
+
+  <!-- 核心参数卡片 -->
+  <view class="core-params-card card">
+    <view class="card-title">
+      <text class="title-text">核心参数</text>
+    </view>
+    
+    <view class="params-grid">
+      <!-- 成熟度 -->
+      <view class="param-item">
+        <view class="param-icon-wrap maturity">
+          <image class="param-icon" src="/images/tips.png" mode="aspectFit"></image>
+        </view>
+        <view class="param-content">
+          <text class="param-label">成熟度</text>
+          <text class="param-value highlight">已成熟 {{farm.maturity || 80}}%</text>
+        </view>
+      </view>
+      
+      <!-- 剩余库存 -->
+      <view class="param-item">
+        <view class="param-icon-wrap stock">
+          <image class="param-icon" src="/images/tips.png" mode="aspectFit"></image>
+        </view>
+        <view class="param-content">
+          <text class="param-label">剩余库存</text>
+          <text class="param-value">还有 {{farm.number || farm.stock || 3000}}{{farm.unit || '斤'}}</text>
+        </view>
+      </view>
+      
+      <!-- 自提单价 -->
+      <view class="param-item">
+        <view class="param-icon-wrap price">
+          <image class="param-icon" src="/images/tips.png" mode="aspectFit"></image>
+        </view>
+        <view class="param-content">
+          <text class="param-label">自提单价</text>
+          <text class="param-value price-text">¥{{farm.price || 3.5}}/{{farm.unit || '斤'}}</text>
+        </view>
+      </view>
+      
+      <!-- 市场参考价 -->
+      <view class="param-item">
+        <view class="param-icon-wrap market">
+          <image class="param-icon" src="/images/tips.png" mode="aspectFit"></image>
+        </view>
+        <view class="param-content">
+          <text class="param-label">市场参考价</text>
+          <text class="param-value market-price">¥{{farm.marketPrice || 5.0}}/{{farm.unit || '斤'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 省钱提示卡片 -->
+  <view class="saving-tip-card card">
+    <view class="saving-tip-content">
+      <image class="saving-icon" src="/images/tips.png" mode="aspectFit"></image>
+      <view class="saving-text">
+        <text class="saving-title">温馨提示</text>
+        <text class="saving-desc">本次自提预计为您节省快递费 <text class="highlight">¥{{savingFee || 15}}</text> 元，请自备后备箱空间</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 农产品信息卡片 -->
+  <view class="crop-info-card card">
+    <view class="card-title">
+      <text class="title-text">农产品信息</text>
+    </view>
+    
+    <view class="crop-detail">
+      <view class="crop-row">
+        <text class="crop-label">品种名称</text>
+        <text class="crop-value">{{farm.cropName}}</text>
+      </view>
+      <view class="crop-row">
+        <text class="crop-label">种植面积</text>
+        <text class="crop-value">{{farm.area || '5'}} 亩</text>
+      </view>
+      <view class="crop-row">
+        <text class="crop-label">生长状态</text>
+        <text class="crop-value status-good">{{farm.state || '正常'}}</text>
+      </view>
+      <view class="crop-row" wx:if="{{farm.environment && farm.environment.temperature}}">
+        <text class="crop-label">当前温度</text>
+        <text class="crop-value">{{farm.environment.temperature}}℃</text>
+      </view>
+      <view class="crop-row" wx:if="{{farm.environment && farm.environment.soilHumidity}}">
+        <text class="crop-label">土壤湿度</text>
+        <text class="crop-value">{{farm.environment.soilHumidity}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 农户信息卡片 -->
+  <view class="farmer-info-card card">
+    <view class="card-title">
+      <text class="title-text">农户信息</text>
+    </view>
+    
+    <view class="farmer-profile">
+      <image class="farmer-avatar" src="{{farm.farmerAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="farmer-detail">
+        <text class="farmer-name">{{farm.farmerName || farm.farmName}}</text>
+        <view class="farmer-stats">
+          <text class="farmer-stat">负责人</text>
+          <text class="farmer-stat" wx:if="{{farm.district}}">{{farm.district}}</text>
+        </view>
+      </view>
+      <view class="farmer-contact" bindtap="callFarmer">
+        <image class="contact-icon" src="/images/phone.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 前往路线卡片 -->
+  <view class="route-info-card card">
+    <view class="card-title">
+      <text class="title-text">前往路线</text>
+    </view>
+    
+    <view class="route-content">
+      <view class="route-estimate">
+        <image class="route-icon" src="/images/car.png" mode="aspectFit"></image>
+        <view class="route-text">
+          <text class="route-label">自驾前往，预计</text>
+          <text class="route-time">{{estimatedTime}}</text>
+        </view>
+      </view>
+      
+      <view class="route-address">
+        <text class="route-address-text">{{farm.address}}</text>
+      </view>
+      
+      <view class="route-tips">
+        <text class="tips-text">可通过"一键导航"直达目的地，道路全程可通行小车</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位（避免被固定栏遮挡） -->
+  <view class="bottom-placeholder"></view>
+</view>
+
+<!-- 底部固定操作栏 -->
+<view class="bottom-action-bar">
+  <!-- 左侧：打电话给农户 -->
+  <view class="action-item" bindtap="callFarmer">
+    <image class="action-icon" src="/images/phone.png" mode="aspectFit"></image>
+    <text class="action-text">打电话</text>
+  </view>
+  
+  <!-- 中间：一键导航 -->
+  <view class="action-item action-nav" bindtap="openLocation">
+    <image class="action-icon" src="/images/navigation.png" mode="aspectFit"></image>
+    <text class="action-text">一键导航</text>
+  </view>
+  
+  <!-- 右侧：预约按钮 -->
+  <button class="action-btn-primary" bindtap="goToReservation">
+    <text>我要预约</text>
+    <text class="btn-sub">去拉货</text>
+  </button>
+</view>

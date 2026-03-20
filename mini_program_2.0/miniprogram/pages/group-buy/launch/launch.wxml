@@ -1,0 +1,118 @@
+<!--pages/group-buy/launch/launch.wxml-->
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+
+  <!-- 顶部导航 -->
+  <view class="header-glass" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar">
+      <view class="back-btn" bindtap="goBack">
+        <image src="/images/arrow-down.png" style="transform: rotate(90deg);" mode="aspectFit"></image>
+      </view>
+      <text class="page-title">发起团购</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y="true" class="content-scroll" style="padding-top: {{headerHeight}}px;">
+    <!-- 1. 农场商品卡片 -->
+    <view class="card product-card">
+      <view class="card-header">
+        <text class="card-title">团购目标</text>
+      </view>
+      <view class="product-info">
+        <image class="product-img" src="{{farm.images[0] || farm.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+        <view class="product-detail">
+          <text class="farm-name">{{farm.farmName || '张大爷的生态园'}}</text>
+          <text class="crop-name">{{farm.cropName || '有机红富士苹果'}}</text>
+          <view class="price-row">
+            <text class="label">农户价</text>
+            <text class="price">¥{{farm.price || '3.5'}}<text class="unit">/斤</text></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 团购设置表单 -->
+    <view class="card form-card">
+      <view class="card-header">
+        <text class="card-title">团购设置</text>
+      </view>
+      
+      <!-- 团购寄语 -->
+      <view class="form-item">
+        <text class="label">团购寄语</text>
+        <textarea 
+          class="input-area" 
+          placeholder="例如：周六去拉货，新鲜现摘，免运费！" 
+          placeholder-class="placeholder"
+          bindinput="onMessageInput"
+          value="{{message}}"
+        ></textarea>
+      </view>
+
+      <!-- 团购价格 -->
+      <view class="form-item">
+        <view class="label-row">
+          <text class="label">团购价格 (元/斤)</text>
+          <text class="sub-label">建议加价 10%-20% 作为跑腿费</text>
+        </view>
+        <view class="price-input-wrapper">
+          <text class="currency">¥</text>
+          <input 
+            class="price-input" 
+            type="digit" 
+            value="{{groupPrice}}" 
+            bindinput="onPriceInput"
+          />
+          <view class="profit-badge" wx:if="{{profit > 0}}">
+            每斤赚 ¥{{profit}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 截止时间 -->
+      <view class="form-item">
+        <text class="label">截止时间</text>
+        <picker mode="time" value="{{time}}" start="09:00" end="21:00" bindchange="bindTimeChange">
+          <view class="picker-view">
+            <text>{{date}} {{time || '请选择时间'}}</text>
+            <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 3. 预览效果 -->
+    <view class="preview-section">
+      <text class="preview-title">分享卡片预览</text>
+      <view class="share-card-preview">
+        <view class="preview-header">
+          <image class="avatar" src="/images/default-avatar.png"></image>
+          <view class="preview-user">
+            <text class="name">我是团长</text>
+            <text class="desc">发起了一个助农团购</text>
+          </view>
+        </view>
+        <view class="preview-content">
+          <text class="preview-msg">"{{message || '大家一起来拼单！'}}"</text>
+          <view class="preview-product">
+            <image src="{{farm.images[0] || '/images/crop1.png'}}" mode="aspectFill"></image>
+            <view class="preview-info">
+              <text class="p-name">{{farm.cropName}}</text>
+              <text class="p-price">团购价 ¥{{groupPrice}}/斤</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-create" bindtap="createGroupBuy">
+      <text>发起团购并分享</text>
+    </button>
+  </view>
+</view>

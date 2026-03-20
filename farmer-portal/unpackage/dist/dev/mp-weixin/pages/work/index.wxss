@@ -1,0 +1,58 @@
+.welcome-card.data-v-91b360c0 {
+  background: linear-gradient(135deg, #34C759 0%, #5DD97C 100%);
+}
+.welcome-card .card-body.data-v-91b360c0 {
+  padding: var(--spacing-xl);
+}
+.welcome-card .card-body .text-caption.data-v-91b360c0,
+.welcome-card .card-body .text-title.data-v-91b360c0 {
+  color: #FFFFFF;
+}
+.quick-actions.data-v-91b360c0 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+.action-item.data-v-91b360c0 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.action-item.data-v-91b360c0:active {
+  background-color: var(--bg-tertiary);
+  transform: scale(0.95);
+}
+.action-icon.data-v-91b360c0 {
+  font-size: 32px;
+  margin-bottom: var(--spacing-xs);
+}
+.action-text.data-v-91b360c0 {
+  font-size: 13px;
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 500;
+}
+.task-list .task-item.data-v-91b360c0 {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+.task-list .task-item.data-v-91b360c0:not(:last-child) {
+  border-bottom: 1px solid var(--bg-primary);
+}
+.task-list .task-item.data-v-91b360c0:active {
+  background-color: var(--bg-primary);
+}
+.task-list .task-icon.data-v-91b360c0 {
+  font-size: 28px;
+  margin-right: var(--spacing-md);
+}
+.task-list .task-content.data-v-91b360c0 {
+  display: flex;
+  flex-direction: column;
+}

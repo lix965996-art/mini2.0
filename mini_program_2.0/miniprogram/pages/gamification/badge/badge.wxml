@@ -1,0 +1,82 @@
+<!--pages/gamification/badge/badge.wxml-->
+<view class="container">
+  <!-- 顶部概览 -->
+  <view class="header-card">
+    <image class="bg-pattern" src="/images/banner1.png" mode="aspectFill"></image>
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="info-right">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="level">LV.{{level}} 助农达人</text>
+      </view>
+    </view>
+    
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="val">{{totalSavings}}</text>
+        <text class="label">累计省钱(元)</text>
+      </view>
+      <view class="stat-item">
+        <text class="val">{{carbonReduction}}</text>
+        <text class="label">碳减排(kg)</text>
+      </view>
+      <view class="stat-item">
+        <text class="val">{{medalCount}}</text>
+        <text class="label">获得勋章</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 勋章墙 -->
+  <view class="section-title">勋章墙</view>
+  <view class="badge-grid">
+    <view class="badge-item" wx:for="{{badges}}" wx:key="id" bindtap="showBadgeDetail" data-id="{{item.id}}">
+      <view class="badge-icon-wrap {{item.unlocked ? '' : 'locked'}}">
+        <image class="badge-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      </view>
+      <text class="badge-name">{{item.name}}</text>
+      <text class="badge-status">{{item.unlocked ? '已获得' : '未解锁'}}</text>
+    </view>
+  </view>
+
+  <!-- 排行榜 -->
+  <view class="section-title">本周助农榜</view>
+  <view class="ranking-list card">
+    <view class="rank-item" wx:for="{{rankingList}}" wx:key="rank">
+      <view class="rank-left">
+        <image wx:if="{{index < 3}}" class="rank-icon" src="/images/medal{{index+1}}.png" mode="aspectFit"></image>
+        <text wx:else class="rank-num">{{item.rank}}</text>
+        <image class="rank-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <text class="rank-name">{{item.name}}</text>
+      </view>
+      <view class="rank-right">
+        <text class="rank-score">贡献值 {{item.score}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 勋章详情弹窗 -->
+<view class="dialog-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+  <view class="dialog-content" catchtap="preventBubble">
+    <view class="dialog-header">
+      <image class="detail-icon" src="{{currentBadge.icon}}" mode="aspectFit"></image>
+      <text class="detail-name">{{currentBadge.name}}</text>
+    </view>
+    <view class="detail-body">
+      <text class="detail-desc">{{currentBadge.description}}</text>
+      <view class="detail-condition">
+        <text class="condition-label">获取条件:</text>
+        <text class="condition-text">{{currentBadge.condition}}</text>
+      </view>
+      <view class="detail-progress" wx:if="{{!currentBadge.unlocked}}">
+        <text>进度: {{currentBadge.current}}/{{currentBadge.target}}</text>
+        <progress percent="{{(currentBadge.current/currentBadge.target)*100}}" stroke-width="6" activeColor="#4CAF50" backgroundColor="#E8F5E9" border-radius="3" />
+      </view>
+      <view class="detail-time" wx:if="{{currentBadge.unlocked}}">
+        <text>获得时间: {{currentBadge.unlockTime}}</text>
+      </view>
+    </view>
+    <button class="btn-share" open-type="share">炫耀一下</button>
+  </view>
+</view>

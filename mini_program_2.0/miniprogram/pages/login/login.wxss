@@ -1,0 +1,182 @@
+/* pages/login/login.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0FFF4 0%, #FFFFFF 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64rpx 32rpx;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 80rpx;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.logo {
+  font-size: 120rpx;
+  line-height: 1;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20rpx);
+  }
+}
+
+.title {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #2D5016;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #8E8E93;
+  line-height: 1;
+}
+
+/* 角色选择 */
+.role-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+}
+
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.role-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  border: 3rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.role-card:active {
+  transform: scale(0.98);
+}
+
+.role-card.selected {
+  border-color: #4CAF50;
+  background: #F0FFF4;
+  box-shadow: 0 4rpx 24rpx rgba(76, 175, 80, 0.2);
+}
+
+.role-icon {
+  font-size: 64rpx;
+  line-height: 1;
+}
+
+.role-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.role-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1;
+}
+
+.role-desc {
+  font-size: 26rpx;
+  color: #8E8E93;
+  line-height: 1.4;
+}
+
+.role-check {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 24rpx;
+  border: 3rpx solid #C7C7CC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.role-check.checked {
+  background: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.role-check text {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 登录区域 */
+.login-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  align-items: center;
+}
+
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #4CAF50 0%, #45A049 100%);
+  border-radius: 48rpx;
+  padding: 32rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.3);
+  transition: all 0.3s;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+}
+
+.login-btn text {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.tips {
+  font-size: 24rpx;
+  color: #8E8E93;
+  text-align: center;
+  line-height: 1.5;
+}

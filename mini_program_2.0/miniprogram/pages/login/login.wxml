@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="content">
+    <!-- Logo 和标题 -->
+    <view class="header">
+      <view class="logo">🌱</view>
+      <text class="title">帮帮农</text>
+      <text class="subtitle">连接农场与消费者</text>
+    </view>
+
+    <!-- 角色选择 -->
+    <view class="role-section">
+      <text class="section-title">选择您的身份</text>
+      <view class="role-list">
+        <view 
+          class="role-card {{selectedRole === item.type ? 'selected' : ''}}" 
+          wx:for="{{roles}}" 
+          wx:key="type"
+          data-role="{{item.type}}"
+          bindtap="selectRole">
+          <view class="role-icon">{{item.icon}}</view>
+          <view class="role-info">
+            <text class="role-name">{{item.name}}</text>
+            <text class="role-desc">{{item.desc}}</text>
+          </view>
+          <view class="role-check {{selectedRole === item.type ? 'checked' : ''}}">
+            <text wx:if="{{selectedRole === item.type}}">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-section">
+      <button class="login-btn" bindtap="handleWxLogin">
+        <text>微信一键登录</text>
+      </button>
+      <text class="tips">登录即表示同意《用户协议》和《隐私政策》</text>
+    </view>
+  </view>
+</view>

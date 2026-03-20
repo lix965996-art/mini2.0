@@ -1,0 +1,372 @@
+/* pages/payment-success/payment-success.wxss */
+/* 支付成功页面样式 - Task 4 重构版 */
+
+page {
+  background: linear-gradient(180deg, #E8F5E9 0%, #f5f5f5 30%);
+}
+
+.container {
+  padding: 0 24rpx 40rpx;
+}
+
+/* 巨大的绿色对勾成功区域 */
+.success-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+}
+
+.success-circle {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 48rpx rgba(76, 175, 80, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+  margin-bottom: 40rpx;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 16rpx 48rpx rgba(76, 175, 80, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 20rpx 60rpx rgba(76, 175, 80, 0.5);
+  }
+}
+
+/* CSS绘制的对勾 */
+.checkmark {
+  width: 80rpx;
+  height: 40rpx;
+  border-left: 12rpx solid #fff;
+  border-bottom: 12rpx solid #fff;
+  transform: rotate(-45deg);
+  margin-top: -16rpx;
+  animation: checkmark-draw 0.5s ease-out forwards;
+}
+
+@keyframes checkmark-draw {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    width: 40rpx;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 80rpx;
+    height: 40rpx;
+    opacity: 1;
+  }
+}
+
+.success-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.success-subtitle {
+  font-size: 32rpx;
+  color: #4CAF50;
+  font-weight: 500;
+}
+
+/* 云喇叭播报提示 */
+.speaker-notification {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border: 2rpx solid #FFD54F;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.speaker-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  animation: speaker-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes speaker-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.speaker-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.speaker-content {
+  flex: 1;
+}
+
+.speaker-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #F57C00;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.speaker-message {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #E65100;
+}
+
+/* 通用卡片样式 */
+.card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 交易详情卡片 */
+.transaction-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.payment-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.transaction-info {
+  margin-bottom: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.total-row {
+  padding-top: 24rpx;
+  margin-top: 8rpx;
+  border-top: 2rpx solid #f0f0f0;
+  border-bottom: none;
+}
+
+.total-amount {
+  font-size: 40rpx;
+  color: #E53935;
+  font-weight: 700;
+}
+
+/* 省钱提示 */
+.saving-banner {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+}
+
+.saving-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 16rpx;
+}
+
+.saving-text {
+  font-size: 26rpx;
+  color: #388E3C;
+}
+
+.saving-text .highlight {
+  color: #E53935;
+  font-weight: 600;
+}
+
+/* 环保贡献卡片 */
+.eco-card {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  border: 2rpx solid rgba(33, 150, 243, 0.2);
+}
+
+.eco-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.eco-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 20rpx;
+}
+
+.eco-info {
+  flex: 1;
+}
+
+.eco-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1565C0;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.eco-desc {
+  font-size: 26rpx;
+  color: #1976D2;
+}
+
+.medal-section {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(33, 150, 243, 0.2);
+}
+
+.medal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.medal-badge {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.medal-badge.green {
+  background: linear-gradient(135deg, #C8E6C9 0%, #A5D6A7 100%);
+}
+
+.medal-badge.blue {
+  background: linear-gradient(135deg, #BBDEFB 0%, #90CAF9 100%);
+}
+
+.medal-badge.orange {
+  background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);
+}
+
+.medal-name {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  gap: 24rpx;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background-color: #fff;
+  color: #4CAF50;
+  border: 2rpx solid #4CAF50;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+}
+
+/* 分享提示 */
+.share-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 0;
+}
+
+.share-tip text {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.share-btn {
+  background: transparent;
+  color: #4CAF50;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: 2rpx solid #4CAF50;
+  border-radius: 30rpx;
+  padding: 12rpx 40rpx;
+}
+
+.share-btn::after {
+  border: none;
+}

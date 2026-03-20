@@ -1,0 +1,63 @@
+<!--pages/reservation/my-list/my-list.wxml-->
+<view class="container">
+  <!-- 顶部标签栏 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">待前往</view>
+    <view class="tab-item {{activeTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">已完成</view>
+    <view class="tab-item {{activeTab === 'cancelled' ? 'active' : ''}}" bindtap="switchTab" data-tab="cancelled">已取消</view>
+  </view>
+
+  <!-- 预约列表 -->
+  <scroll-view scroll-y="true" class="reservation-list">
+    <block wx:if="{{filteredList.length > 0}}">
+      <view class="reservation-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <text class="time">{{item.dateTime}}</text>
+          <text class="status {{item.status}}">{{item.statusText}}</text>
+        </view>
+        
+        <view class="card-body">
+          <image class="farm-img" src="{{item.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+          <view class="info">
+            <text class="farm-name">{{item.farmName}}</text>
+            <text class="crop-name">{{item.cropName}}</text>
+            <view class="detail-row">
+              <text class="label">预计重量:</text>
+              <text class="value">{{item.estimatedWeight}} {{item.unit || '斤'}}</text>
+            </view>
+            <view class="detail-row" wx:if="{{item.carNumber}}">
+              <text class="label">车牌号:</text>
+              <text class="value">{{item.carNumber}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="card-footer">
+          <view class="btn-group">
+            <block wx:if="{{item.status === 'pending'}}">
+              <button class="btn btn-outline" catchtap="cancelReservation" data-id="{{item.id}}">取消预约</button>
+              <button class="btn btn-primary" catchtap="openNavigation" data-farm-id="{{item.farmId}}">一键导航</button>
+            </block>
+            <block wx:elif="{{item.status === 'completed'}}">
+              <button class="btn btn-outline" catchtap="deleteReservation" data-id="{{item.id}}">删除记录</button>
+              <button class="btn btn-primary" catchtap="goToFarmDetail" data-id="{{item.farmId}}">再次预约</button>
+            </block>
+            <block wx:else>
+              <button class="btn btn-outline" catchtap="deleteReservation" data-id="{{item.id}}">删除记录</button>
+            </block>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <image class="empty-icon" src="/images/tips.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无相关预约记录</text>
+      <button class="btn-go-home" bindtap="goHome">去首页看看</button>
+    </view>
+    
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+</view>

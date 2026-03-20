@@ -1,0 +1,334 @@
+/* pages/gamification/badge/badge.wxss */
+page {
+  --primary-green: #4CAF50;
+  --bg-gray: #F2F2F7;
+  --text-main: #1C1C1E;
+  --text-sub: #8E8E93;
+  
+  background-color: var(--bg-gray);
+  color: var(--text-main);
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  padding-bottom: 40rpx;
+}
+
+.container {
+  padding: 30rpx;
+}
+
+/* 头部卡片 */
+.header-card {
+  background: linear-gradient(135deg, var(--primary-green) 0%, #66BB6A 100%);
+  border-radius: 32rpx;
+  padding: 40rpx;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.3);
+}
+
+.bg-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 40rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.8);
+  margin-right: 24rpx;
+}
+
+.info-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.level {
+  font-size: 22rpx;
+  background: rgba(255,255,255,0.2);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  display: inline-block;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item .val {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 4rpx;
+}
+
+.stat-item .label {
+  font-size: 22rpx;
+  opacity: 0.9;
+}
+
+/* 标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+  margin-left: 8rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  width: 8rpx;
+  height: 28rpx;
+  background: var(--primary-green);
+  border-radius: 4rpx;
+}
+
+/* 勋章墙 */
+.badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.badge-item {
+  width: 31%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+}
+
+.badge-icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+}
+
+.badge-icon-wrap.locked {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+.badge-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.badge-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4rpx;
+}
+
+.badge-status {
+  font-size: 20rpx;
+  color: var(--text-sub);
+}
+
+/* 排行榜 */
+.ranking-list {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+}
+
+.rank-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-left {
+  display: flex;
+  align-items: center;
+}
+
+.rank-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 24rpx;
+}
+
+.rank-num {
+  width: 40rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-right: 24rpx;
+}
+
+.rank-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #f0f0f0;
+}
+
+.rank-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.rank-score {
+  font-size: 26rpx;
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+/* 弹窗 */
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dialog-content {
+  width: 80%;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.dialog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.detail-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.detail-body {
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.detail-desc {
+  font-size: 28rpx;
+  color: var(--text-sub);
+  text-align: center;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.detail-condition {
+  background: #F9F9F9;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.condition-label {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.condition-text {
+  font-size: 26rpx;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.detail-progress {
+  font-size: 24rpx;
+  color: var(--text-sub);
+}
+
+.detail-progress text {
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.detail-time {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-sub);
+  margin-top: 20rpx;
+}
+
+.btn-share {
+  background: var(--primary-green);
+  color: #fff;
+  border-radius: 40rpx;
+  padding: 16rpx 80rpx;
+  font-size: 28rpx;
+  border: none;
+}

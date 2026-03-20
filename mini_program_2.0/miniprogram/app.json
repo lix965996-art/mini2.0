@@ -1,0 +1,78 @@
+{
+  "pages": [
+    "pages/auth/login/login",
+    "pages/auth/register/register",
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/scan/scan", 
+    "pages/profile/profile",
+    "pages/reservation/reservation",
+    "pages/reservation/my-list/my-list",
+    "pages/payment-success/payment-success",
+    "pages/group-buy/launch/launch",
+    "pages/group-buy/dashboard/dashboard",
+    "pages/group-buy/join/join",
+    "pages/farm-status/feed/feed",
+    "pages/gamification/badge/badge",
+    "pages/farmer/work/work",
+    "pages/farmer/orders/orders",
+    "pages/farmer/me/me"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "帮帮农",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/scan/scan",
+        "text": "扫码支付",
+        "iconPath": "images/saoma1.png",
+        "selectedIconPath": "images/scan-big.png"
+      },
+      {
+        "pagePath": "pages/reservation/my-list/my-list",
+        "text": "团购预约",
+        "iconPath": "images/yuyue1.png",
+        "selectedIconPath": "images/yuyue2.png"
+      },
+      {
+        "pagePath": "pages/group-buy/launch/launch",
+        "text": "发起团购",
+        "iconPath": "images/faqi.png",
+        "selectedIconPath": "images/faqi.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于帮帮农小程序找到附近的农场"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,200 @@
+/* pages/farmer/orders/orders.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #F2F2F7;
+}
+
+.page-padding {
+  padding: 32rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.mb-md {
+  margin-bottom: 24rpx;
+}
+
+.mb-sm {
+  margin-bottom: 16rpx;
+}
+
+.mt-xs {
+  margin-top: 8rpx;
+}
+
+.mt-sm {
+  margin-top: 16rpx;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 统计卡片 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #34C759;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+/* 列表项 */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F2F2F7;
+  transition: all 0.3s;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:active {
+  background: #F2F2F7;
+  margin: 0 -32rpx;
+  padding-left: 56rpx;
+  padding-right: 56rpx;
+}
+
+.list-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.list-item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.list-item-arrow {
+  font-size: 40rpx;
+  color: #C7C7CC;
+  line-height: 1;
+}
+
+/* 文本样式 */
+.text-body {
+  font-size: 30rpx;
+  color: #000000;
+  line-height: 42rpx;
+}
+
+.text-caption {
+  font-size: 28rpx;
+  color: #8E8E93;
+  line-height: 40rpx;
+}
+
+.text-subheading {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000000;
+  line-height: 44rpx;
+}
+
+.text-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF3B30;
+}
+
+/* 订单列表 */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.order-item {
+  padding: 24rpx;
+  background: #F2F2F7;
+  border-radius: 16rpx;
+  transition: all 0.3s;
+}
+
+.order-item:active {
+  background: #E5E5EA;
+  transform: scale(0.98);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 标签 */
+.tag {
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.tag-warning {
+  background: #FFF3CD;
+  color: #FF9500;
+}
+
+.tag-success {
+  background: #D1F2EB;
+  color: #34C759;
+}
+
+.tag-danger {
+  background: #FFE5E5;
+  color: #FF3B30;
+}

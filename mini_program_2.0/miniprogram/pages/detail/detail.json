@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "farm-card": "/components/farm-card/farm-card"
+  },
+  "navigationBarTitleText": "农场详情"
+}

@@ -1,0 +1,139 @@
+<!--pages/reservation/reservation.wxml 预约页面-->
+<view class="container">
+  <!-- 农场信息摘要 -->
+  <view class="farm-summary card">
+    <view class="farm-summary-header">
+      <text class="farm-name">{{farm.farmerName}}</text>
+      <text class="crop-name">{{farm.cropName}}</text>
+    </view>
+    <view class="farm-summary-detail">
+      <view class="farm-price-stock">
+        <text class="price">¥{{farm.price}}<text class="unit">/{{farm.unit}}</text></text>
+        <text class="stock">库存: {{farm.stock}}{{farm.unit}}</text>
+      </view>
+      <view class="farm-address">
+        <image class="address-icon" src="/images/location.png" mode="aspectFit"></image>
+        <text class="address-text">{{farm.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约表单 -->
+  <view class="reservation-form card">
+    <view class="form-header">
+      <text class="form-title">填写预约信息</text>
+      <text class="form-desc">农户将为您预留农产品，请按预约时间前往</text>
+    </view>
+
+    <form bindsubmit="submitReservation">
+      <!-- 预约日期 -->
+      <view class="form-item">
+        <text class="form-label">预约日期</text>
+        <picker mode="date" value="{{formData.date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDateChange">
+          <view class="form-picker">
+            <text class="picker-text">{{formData.date || '请选择日期'}}</text>
+            <image class="picker-arrow" src="/images/arrow-down.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 预约时间 -->
+      <view class="form-item">
+        <text class="form-label">预约时间</text>
+        <picker mode="time" value="{{formData.time}}" start="08:00" end="18:00" bindchange="onTimeChange">
+          <view class="form-picker">
+            <text class="picker-text">{{formData.time || '请选择时间'}}</text>
+            <image class="picker-arrow" src="/images/arrow-down.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 车牌号 -->
+      <view class="form-item">
+        <text class="form-label">车牌号</text>
+        <view class="car-number-input">
+          <picker value="{{carNumberIndex}}" range="{{userCarNumbers}}" bindchange="onCarNumberChange">
+            <view class="form-picker" wx:if="{{userCarNumbers.length > 0}}">
+              <text class="picker-text">{{formData.carNumber || '请选择车牌号'}}</text>
+              <image class="picker-arrow" src="/images/arrow-down.png" mode="aspectFit"></image>
+            </view>
+          </picker>
+
+          <view class="add-car-button" bindtap="showCarNumberInput" wx:if="{{!showAddCarNumber}}">
+            <image class="add-icon" src="/images/add.png" mode="aspectFit"></image>
+            <text>新车牌号</text>
+          </view>
+        </view>
+        
+        <!-- 添加新车牌号输入框 -->
+        <view class="add-car-number" wx:if="{{showAddCarNumber}}">
+          <input class="car-input" placeholder="请输入车牌号" value="{{newCarNumber}}" bindinput="onCarNumberInput" maxlength="8" />
+          <view class="car-buttons">
+            <button class="car-btn car-btn-cancel" bindtap="cancelAddCarNumber">取消</button>
+            <button class="car-btn car-btn-confirm" bindtap="confirmAddCarNumber">确认</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 预计拉货重量 -->
+      <view class="form-item">
+        <text class="form-label">预计拉货重量 ({{farm.unit}})</text>
+        <view class="weight-slider">
+          <slider 
+            min="1" 
+            max="{{farm.stock > 100 ? 100 : farm.stock}}" 
+            step="1" 
+            value="{{formData.estimatedWeight}}" 
+            show-value="{{true}}"
+            activeColor="var(--primary-color)"
+            block-size="20"
+            bindchange="onWeightChange"
+          />
+        </view>
+        <view class="weight-tips">
+          <text>最小: 1{{farm.unit}}</text>
+          <text>最大: {{farm.stock > 100 ? 100 : farm.stock}}{{farm.unit}}</text>
+        </view>
+      </view>
+
+      <!-- 留言 -->
+      <view class="form-item">
+        <text class="form-label">留言 (选填)</text>
+        <textarea class="form-textarea" placeholder="如有特殊需求请备注，如需特定品质、是否需要农户帮忙搬运等" value="{{formData.remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+        <text class="textarea-count">{{formData.remark.length}}/200</text>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="form-actions">
+        <button class="btn btn-primary btn-submit" form-type="submit">提交预约</button>
+      </view>
+    </form>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section card">
+    <view class="tips-header">
+      <image class="tips-icon" src="/images/tips.png" mode="aspectFit"></image>
+      <text class="tips-title">预约须知</text>
+    </view>
+
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-dot">●</text>
+        <text class="tip-text">预约成功后，农户会为您预留相应重量的农产品</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">●</text>
+        <text class="tip-text">请按约定时间前往，避免农产品长时间等待而影响新鲜度</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">●</text>
+        <text class="tip-text">到达后扫描农户提供的二维码进行支付结算</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">●</text>
+        <text class="tip-text">如需更改或取消预约，请至少提前2小时联系农户</text>
+      </view>
+    </view>
+  </view>
+</view>

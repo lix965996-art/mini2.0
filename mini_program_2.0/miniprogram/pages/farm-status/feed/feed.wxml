@@ -1,0 +1,93 @@
+<!--pages/farm-status/feed/feed.wxml-->
+<view class="container">
+  <!-- 顶部实时监控/直播区域 -->
+  <view class="live-section">
+    <view class="video-wrapper">
+      <video 
+        id="farmLive" 
+        src="{{liveVideoUrl}}" 
+        poster="{{posterUrl}}" 
+        object-fit="cover" 
+        show-fullscreen-btn="{{true}}"
+        enable-play-gesture="{{true}}"
+      ></video>
+      <view class="live-badge">
+        <view class="dot"></view>
+        <text>LIVE</text>
+      </view>
+      <view class="viewer-count">
+        <image src="/images/user.png" mode="aspectFit"></image>
+        <text>{{viewerCount}}人正在看</text>
+      </view>
+    </view>
+    
+    <view class="farm-status-bar">
+      <view class="status-item highlight">
+        <text class="label">今日状态</text>
+        <text class="value">宜采摘 🌤️</text>
+      </view>
+      <view class="status-item">
+        <text class="label">空气湿度</text>
+        <text class="value">65%</text>
+      </view>
+      <view class="status-item">
+        <text class="label">土壤PH</text>
+        <text class="value">6.8</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生长日记时间轴 -->
+  <view class="timeline-section">
+    <view class="section-header">
+      <text class="title">生长日记</text>
+      <text class="subtitle">见证每一次成长</text>
+    </view>
+
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{timeline}}" wx:key="id">
+        <view class="timeline-left">
+          <text class="date">{{item.date}}</text>
+          <text class="year">{{item.year}}</text>
+        </view>
+        
+        <view class="timeline-divider">
+          <view class="dot {{index === 0 ? 'active' : ''}}"></view>
+          <view class="line" wx:if="{{index < timeline.length - 1}}"></view>
+        </view>
+        
+        <view class="timeline-content card">
+          <view class="content-header">
+            <text class="stage-tag">{{item.stage}}</text>
+            <text class="weather-tag" wx:if="{{item.weather}}">{{item.weather}}</text>
+          </view>
+          <text class="description">{{item.description}}</text>
+          
+          <view class="media-grid" wx:if="{{item.images && item.images.length > 0}}">
+            <image 
+              wx:for="{{item.images}}" 
+              wx:for-item="img" 
+              wx:key="*this" 
+              src="{{img}}" 
+              mode="aspectFill"
+              bindtap="previewImage"
+              data-current="{{img}}"
+              data-urls="{{item.images}}"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="bottom-placeholder"></view>
+</view>
+
+<!-- 底部预约悬浮条 -->
+<view class="bottom-action-bar">
+  <view class="farm-info">
+    <text class="name">{{farmName}}</text>
+    <text class="status">当前{{cropStage}}</text>
+  </view>
+  <button class="btn-reserve" bindtap="goToReservation">立即预约采摘</button>
+</view>

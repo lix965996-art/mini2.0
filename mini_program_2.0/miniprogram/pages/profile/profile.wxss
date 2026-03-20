@@ -1,0 +1,529 @@
+/* pages/profile/profile.wxss */
+/* 个人中心页面样式 */
+
+page {
+  background-color: var(--background-color);
+}
+
+.container {
+  padding: 30rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 用户信息卡片 */
+.user-card {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  margin-right: 24rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.user-stat {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 30rpx;
+}
+
+/* 勋章展示 */
+.medals-showcase {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.medal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 40rpx;
+}
+
+.medal-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 10rpx;
+}
+
+.medal-name {
+  font-size: 24rpx;
+  color: #333;
+}
+
+/* 车牌号管理 */
+.car-numbers {
+  margin-top: 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+  padding-top: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: var(--primary-color);
+}
+
+.add-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+}
+
+.car-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.car-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.car-number {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.delete-icon {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.6;
+}
+
+/* 我的预约 */
+.reservations {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.reservation-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.reservation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.reservation-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.reservation-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.farm-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+}
+
+.reservation-detail {
+  flex: 1;
+}
+
+.farm-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6rpx;
+  display: block;
+}
+
+.crop-name {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.reservation-info {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  font-size: 24rpx;
+  color: #666;
+  margin-right: 16rpx;
+}
+
+.reservation-status {
+  font-size: 26rpx;
+  color: #ff9800;
+  font-weight: 500;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background-color: rgba(255, 152, 0, 0.1);
+}
+
+.reservation-status.completed {
+  color: var(--primary-color);
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.reservation-status.cancelled {
+  color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* 历史访问 */
+.history {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-farm {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.history-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.history-saving {
+  font-size: 28rpx;
+  color: #f56c6c;
+  font-weight: 500;
+}
+
+/* 环保贡献 */
+.eco-contribution {
+  padding: 30rpx;
+}
+
+.eco-data {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.eco-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eco-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 8rpx;
+}
+
+.eco-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.eco-progress {
+  margin-top: 20rpx;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+/* 空状态提示 */
+.empty-tip {
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+  padding: 40rpx 0;
+}
+
+/* 对话框 */
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialog-container {
+  width: 600rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.dialog-header {
+  padding: 30rpx;
+  text-align: center;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.dialog-content {
+  padding: 30rpx;
+}
+
+.car-input {
+  width: 100%;
+  height: 80rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+
+.dialog-footer {
+  display: flex;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.dialog-btn {
+  flex: 1;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border-radius: 0;
+  margin: 0;
+  background-color: transparent;
+}
+
+.dialog-btn::after {
+  border: none;
+}
+
+.cancel-btn {
+  color: #666;
+  border-right: 2rpx solid #f5f5f5;
+}
+
+.confirm-btn {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* 角色切换样式 */
+.role-switch {
+  padding: 0;
+  margin-bottom: 30rpx;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx;
+  transition: all 0.3s;
+}
+
+.list-item:active {
+  background: #F2F2F7;
+}
+
+.list-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.list-item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.text-body {
+  font-size: 30rpx;
+  color: #000000;
+  line-height: 42rpx;
+}
+
+.text-caption {
+  font-size: 28rpx;
+  color: #8E8E93;
+  line-height: 40rpx;
+}
+
+.mt-xs {
+  margin-top: 8rpx;
+}
+
+.list-item-arrow {
+  font-size: 40rpx;
+  color: #C7C7CC;
+  line-height: 1;
+}
+
+/* 勋章查看更多 */
+.medal-more {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.medal-more text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 标题栏查看更多 */
+.header-more {
+  display: flex;
+  align-items: center;
+}
+
+.header-more text {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.arrow-right {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.4;
+}
+
+/* 团购入口 */
+.group-buy-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid rgba(76, 175, 80, 0.2);
+}
+
+.gb-left {
+  display: flex;
+  align-items: center;
+}
+
+.gb-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+
+.gb-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.gb-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2E7D32;
+  margin-bottom: 4rpx;
+}
+
+.gb-desc {
+  font-size: 22rpx;
+  color: #4CAF50;
+}
+
+.gb-right {
+  display: flex;
+  align-items: center;
+}
+
+.gb-action {
+  font-size: 24rpx;
+  color: #4CAF50;
+  margin-right: 8rpx;
+}

@@ -1,0 +1,97 @@
+<!--pages/group-buy/dashboard/dashboard.wxml-->
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+
+  <!-- 顶部导航 -->
+  <view class="header-glass" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar">
+      <view class="back-btn" bindtap="goBack">
+        <image src="/images/home.png" mode="aspectFit"></image>
+      </view>
+      <text class="page-title">团长控制台</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y="true" class="content-scroll" style="padding-top: {{headerHeight}}px;">
+    
+    <!-- 1. 收益概览卡片 -->
+    <view class="card overview-card">
+      <view class="overview-header">
+        <text class="label">本单预计收益</text>
+        <view class="profit-row">
+          <text class="symbol">¥</text>
+          <text class="amount">{{totalProfit}}</text>
+        </view>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="val">{{orderList.length}}</text>
+          <text class="key">订单数</text>
+        </view>
+        <view class="stat-item">
+          <text class="val">{{totalWeight}}</text>
+          <text class="key">总重量(斤)</text>
+        </view>
+        <view class="stat-item">
+          <text class="val">{{status}}</text>
+          <text class="key">当前状态</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 采购核对卡片 (给农户看) -->
+    <view class="card procurement-card">
+      <view class="card-header">
+        <text class="card-title">采购核对单</text>
+        <text class="card-action" bindtap="showQRCode">出示给农户</text>
+      </view>
+      <view class="procurement-body">
+        <view class="weight-display">
+          <text class="weight-val">{{totalWeight}}</text>
+          <text class="weight-unit">斤</text>
+        </view>
+        <view class="procurement-info">
+          <text class="info-text">需支付给农户: ¥{{totalCost}}</text>
+          <text class="info-text">目标农场: {{farmName}}</text>
+        </view>
+        <button class="btn-settle">确认已提货</button>
+      </view>
+    </view>
+
+    <!-- 3. 分发列表 (给邻居看) -->
+    <view class="section-title">分发列表 ({{pendingCount}}待取)</view>
+    
+    <view class="order-list">
+      <view class="card order-item" wx:for="{{orderList}}" wx:key="id">
+        <view class="order-left">
+          <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+          <view class="order-user">
+            <text class="name">{{item.name}}</text>
+            <text class="desc">订购 {{item.weight}}斤 / 已付¥{{item.amount}}</text>
+          </view>
+        </view>
+        
+        <view class="order-right">
+          <view 
+            class="status-btn {{item.status === 'picked' ? 'done' : 'pending'}}" 
+            bindtap="togglePickup" 
+            data-id="{{item.id}}"
+          >
+            <text>{{item.status === 'picked' ? '已取走' : '确认取货'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-share" open-type="share">
+      <image src="/images/add.png" style="width: 32rpx; height: 32rpx; margin-right: 10rpx; transform: rotate(45deg);"></image>
+      <text>继续分享接龙</text>
+    </button>
+  </view>
+</view>

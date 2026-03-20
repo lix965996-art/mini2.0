@@ -1,0 +1,362 @@
+/**app.wxss**/
+/* 帮帮农小程序全局样式 - 田园风格、绿色清新主题 */
+
+/* 全局变量 */
+page {
+  --primary-color: #4CAF50;
+  --primary-light: #81C784;
+  --primary-dark: #388E3C;
+  --accent-color: #FF8F00;
+  --text-color: #333333;
+  --text-color-light: #666666;
+  --background-color: #F9F9F9;
+  --card-color: #FFFFFF;
+  --border-radius: 12rpx;
+  --shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  box-sizing: border-box;
+}
+
+/* 基本容器 */
+.container {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 内容容器 */
+.content {
+  flex: 1;
+  width: 100%;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+/* 卡片内容填充 */
+.card-content {
+  padding: 20rpx 30rpx;
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  color: var(--text-color);
+}
+
+/* 卡片标题行 */
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+/* 按钮基础样式 */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  outline: none;
+}
+
+/* 主要按钮 */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background-color: white;
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+}
+
+/* 强调按钮 */
+.btn-accent {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+/* 绿色标签 */
+.tag-green {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--primary-color);
+  border: 1rpx solid rgba(76, 175, 80, 0.3);
+}
+
+/* 橙色标签 */
+.tag-orange {
+  background-color: rgba(255, 143, 0, 0.1);
+  color: var(--accent-color);
+  border: 1rpx solid rgba(255, 143, 0, 0.3);
+}
+
+/* 分隔线 */
+.divider {
+  width: 100%;
+  height: 2rpx;
+  background-color: rgba(0, 0, 0, 0.05);
+  margin: 20rpx 0;
+}
+
+/* 表单元素样式 */
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: var(--text-color-light);
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  background-color: #F5F5F5;
+  padding: 20rpx 30rpx;
+  border-radius: var(--border-radius);
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+
+/* 网格布局 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.grid-item {
+  box-sizing: border-box;
+  padding: 10rpx;
+}
+
+/* 图标基础样式 */
+.icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 微信小图标的补充样式 */
+.wx-icon {
+  margin-right: 6rpx;
+}
+
+/* 空状态提示 */
+.empty-tip {
+  text-align: center;
+  color: var(--text-color-light);
+  font-size: 28rpx;
+  margin: 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-tip-image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 各种间距达到小程序德舒适标准 */
+.mb-sm { margin-bottom: 10rpx; }
+.mb-md { margin-bottom: 20rpx; }
+.mb-lg { margin-bottom: 30rpx; }
+.mt-sm { margin-top: 10rpx; }
+.mt-md { margin-top: 20rpx; }
+.mt-lg { margin-top: 30rpx; }
+
+/* 适配 iPhone 的底部安全区域 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 安全区域空白 */
+.safe-area-inset-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+/* 田园风格渐变背景 */
+.gradient-bg {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+/* 田园风格标题 */
+.pastoral-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--primary-dark);
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.pastoral-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background-color: var(--primary-color);
+  border-radius: 4rpx;
+}
+
+/* 新鲜度标签 */
+.freshness-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  color: white;
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+/* 距离高亮 */
+.distance-highlight {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* 省钱高亮 */
+.saving-highlight {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* 农产品价格样式 */
+.crop-price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #E53935;
+}
+
+.crop-price .unit {
+  font-size: 24rpx;
+  font-weight: normal;
+  color: #999;
+}
+
+/* 农户信息卡片 */
+.farmer-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #FAFAFA;
+  border-radius: 12rpx;
+}
+
+.farmer-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 4rpx solid var(--primary-light);
+}
+
+/* 认证标签 */
+.certification-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 12rpx;
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--primary-color);
+  font-size: 22rpx;
+  border-radius: 4rpx;
+  margin-right: 10rpx;
+}
+
+.certification-badge::before {
+  content: '✓';
+  margin-right: 4rpx;
+  font-weight: bold;
+}
+
+/* 环保贡献样式 */
+.eco-contribution {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.eco-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+.eco-label {
+  font-size: 24rpx;
+  color: var(--text-color-light);
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+/* 成功状态 */
+.success-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 30rpx;
+}
+
+.success-icon::after {
+  content: '✓';
+  font-size: 60rpx;
+  color: white;
+  font-weight: bold;
+}

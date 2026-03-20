@@ -1,0 +1,153 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 1. 全屏地图层 -->
+  <map 
+    id="farmMap" 
+    class="fullscreen-map" 
+    longitude="{{mapCenter.longitude}}" 
+    latitude="{{mapCenter.latitude}}" 
+    scale="{{mapScale}}" 
+    markers="{{mapMarkers}}" 
+    show-location="true"
+    bindmarkertap="onMarkerTap"
+    bindtap="onMapTap"
+  >
+  </map>
+
+  <!-- 2. 顶部悬浮胶囊栏 (自定义导航栏) -->
+  <view class="header-glass" style="height: {{headerHeight}}px;">
+    <!-- 状态栏占位 -->
+    <view style="height: {{statusBarHeight}}px;"></view>
+    
+    <!-- 导航内容区: 高度对齐胶囊按钮 -->
+    <view class="capsule-bar" style="height: {{navBarHeight}}px; width: {{menuButtonLeft}}px;">
+      
+      <!-- 左侧：定位/菜单按钮 -->
+      <view class="location-btn-glass" bindtap="refreshLocation" style="height: {{menuButtonHeight}}px; width: {{menuButtonHeight}}px; margin-left: 10px;">
+        <image class="location-icon" src="/images/location.png" mode="aspectFit"></image>
+      </view>
+
+      <!-- 中间：搜索框 (自动填充剩余空间) -->
+      <view class="search-box" style="height: {{menuButtonHeight}}px; margin-left: 10px; margin-right: 10px;">
+        <image class="search-icon" src="/images/search.png" mode="aspectFit"></image>
+        <input 
+          class="search-input" 
+          placeholder="搜索农场、作物..." 
+          placeholder-class="placeholder-text" 
+          confirm-type="search" 
+          bindconfirm="onSearchInput" 
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 2.5 快捷入口悬浮按钮 -->
+  <view class="quick-actions" style="top: {{headerHeight + 20}}px;">
+    <view class="quick-btn" bindtap="goToGroupBuyLaunch">
+      <image src="/images/faqi.png" mode="aspectFit"></image>
+      <text>发起团购</text>
+    </view>
+  </view>
+
+  <!-- 3. 底部悬浮卡片 (Bottom Sheet) -->
+  <view 
+    class="bottom-sheet {{sheetState === 'custom' ? '' : 'sheet-' + sheetState}}"
+    style="{{sheetState === 'custom' ? 'height: ' + sheetHeight + 'vh;' : ''}}"
+    bindtouchstart="onSheetTouchStart"
+    bindtouchmove="onSheetTouchMove"
+    bindtouchend="onSheetTouchEnd"
+  >
+    <!-- 拖拽手柄区域 -->
+    <view class="sheet-handle-area" bindtap="toggleSheet">
+      <view class="sheet-handle"></view>
+    </view>
+
+    <!-- 内容区域: 农场列表或详情 -->
+    <view class="sheet-content">
+      
+      <!-- A. 选中农场详情卡片 -->
+      <view class="farm-detail-view" wx:if="{{selectedFarm}}">
+        <view class="detail-header">
+          <view class="detail-title-row">
+            <text class="detail-name">{{selectedFarm.farmName || selectedFarm.farmerName}}</text>
+            <view class="detail-close" catchtap="closeDetail">
+              <image src="/images/arrow-down.png" mode="aspectFit"></image>
+            </view>
+          </view>
+          <view class="detail-tags">
+            <text class="tag-glass" wx:for="{{selectedFarm.tags}}" wx:key="*this">{{item}}</text>
+            <text class="distance-tag">{{selectedFarm.distanceText || '计算中...'}}</text>
+          </view>
+        </view>
+        
+        <view class="detail-body">
+          <image class="detail-cover" src="{{selectedFarm.images[0] || selectedFarm.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+          
+          <view class="detail-info">
+            <view class="info-item">
+              <text class="label">主营</text>
+              <text class="value">{{selectedFarm.cropName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="label">价格</text>
+              <view class="price-wrap">
+                <text class="price-val">¥{{selectedFarm.price || 3.5}}</text>
+                <text class="unit">/{{selectedFarm.unit || '斤'}}</text>
+              </view>
+            </view>
+            <view class="info-item highlight">
+              <text class="label">省钱</text>
+              <text class="value">直提约省 ¥1.5/{{selectedFarm.unit || '斤'}}</text>
+            </view>
+          </view>
+          
+          <view class="detail-actions">
+            <button class="btn-glass" bindtap="goToDetail" data-farm-id="{{selectedFarm.id}}" data-db-id="{{selectedFarm.dbId}}">查看详情</button>
+            <button class="btn-primary" bindtap="navigateToFarm" data-farm-id="{{selectedFarm.id}}">一键导航</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- B. 农场列表 (默认展示) -->
+      <view class="farm-list-view" wx:else>
+        <view class="list-header">
+          <text class="list-title">附近农场 ({{filteredList.length}})</text>
+          <view class="sort-tabs">
+            <text class="sort-item {{sortType === 'distance' ? 'active' : ''}}" bindtap="changeSort" data-sort="distance">距离</text>
+            <text class="sort-item {{sortType === 'price' ? 'active' : ''}}" bindtap="changeSort" data-sort="price">价格</text>
+            <text class="sort-item {{sortType === 'stock' ? 'active' : ''}}" bindtap="changeSort" data-sort="stock">库存</text>
+          </view>
+        </view>
+        
+        <scroll-view scroll-y="true" class="list-scroll" style="height: calc(100% - 80rpx);" enable-flex="true">
+          <view 
+            class="list-item" 
+            wx:for="{{filteredList}}" 
+            wx:key="id" 
+            bindtap="goToDetail" 
+            data-farm-id="{{item.id}}"
+            data-db-id="{{item.dbId}}"
+          >
+            <image class="list-thumb" src="{{item.images[0] || item.gallery[0] || item.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+            <view class="list-info">
+              <view class="list-row-1">
+                <text class="list-name">{{item.farmName || item.farmerName}}</text>
+                <text class="list-dist">{{item.distanceText}}</text>
+              </view>
+              <text class="list-crop">{{item.cropName}}</text>
+              <view class="list-row-3">
+                <text class="list-price">¥{{item.price}}<text class="small">/{{item.unit}}</text></text>
+                <view class="list-nav-btn" catchtap="navigateToFarm" data-farm-id="{{item.id}}">
+                  <image src="/images/arrow-right.png"></image>
+                </view>
+              </view>
+            </view>
+          </view>
+          <!-- 底部垫高，防止被遮挡 -->
+          <view style="height: 40rpx;"></view>
+        </scroll-view>
+      </view>
+      
+    </view>
+  </view>
+</view>

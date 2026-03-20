@@ -1,0 +1,81 @@
+<!--pages/group-buy/join/join.wxml-->
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+
+  <!-- 顶部导航 -->
+  <view class="header-glass" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar">
+      <view class="back-btn" bindtap="goBack">
+        <image src="/images/home.png" mode="aspectFit"></image>
+      </view>
+      <text class="page-title">参与团购</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y="true" class="content-scroll" style="padding-top: {{headerHeight}}px;">
+    
+    <!-- 1. 团长信息卡片 -->
+    <view class="card initiator-card">
+      <view class="initiator-info">
+        <image class="avatar" src="/images/default-avatar.png"></image>
+        <view class="info-text">
+          <text class="name">团长：{{initiatorName || '李阿姨'}}</text>
+          <text class="desc">发起了一个助农团购</text>
+        </view>
+      </view>
+      <view class="message-box">
+        <text class="quote">“</text>
+        <text class="message-text">{{message || '大家一起来拼单！'}}</text>
+        <text class="quote right">”</text>
+      </view>
+    </view>
+
+    <!-- 2. 商品详情卡片 -->
+    <view class="card product-card">
+      <image class="product-img" src="{{farm.images[0] || farm.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="farm-name">{{farm.farmName || '农场'}}</text>
+        <text class="crop-name">{{farm.cropName || '农产品'}}</text>
+        <view class="tags">
+          <text class="tag">产地直发</text>
+          <text class="tag">新鲜采摘</text>
+        </view>
+        <view class="price-row">
+          <text class="label">团购价</text>
+          <text class="price">¥{{price}}<text class="unit">/斤</text></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 订购表单 -->
+    <view class="card form-card">
+      <view class="card-header">
+        <text class="card-title">我要订购</text>
+      </view>
+      
+      <view class="amount-control">
+        <view class="control-btn minus {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">-</view>
+        <view class="input-wrap">
+          <input class="quantity-input" type="number" value="{{quantity}}" bindinput="onQuantityInput" />
+          <text class="unit">斤</text>
+        </view>
+        <view class="control-btn plus" bindtap="increaseQuantity">+</view>
+      </view>
+
+      <view class="total-row">
+        <text class="label">总金额</text>
+        <text class="amount">¥{{totalAmount}}</text>
+      </view>
+    </view>
+
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-join" bindtap="joinGroupBuy">
+      <text>立即参团 (¥{{totalAmount}})</text>
+    </button>
+  </view>
+</view>

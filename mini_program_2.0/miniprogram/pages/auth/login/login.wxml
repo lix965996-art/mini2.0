@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="content">
+    <!-- Logo -->
+    <view class="logo-section">
+      <text class="logo">🌾</text>
+      <text class="app-name">帮帮农</text>
+    </view>
+
+    <!-- 表单 -->
+    <view class="form-section">
+      <view class="form-item">
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            placeholder="请输入用户名" 
+            value="{{username}}"
+            bindinput="onUsernameInput" />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="password"
+            placeholder="请输入密码" 
+            value="{{password}}"
+            bindinput="onPasswordInput" />
+        </view>
+      </view>
+
+      <button class="login-btn" bindtap="handleLogin">登录</button>
+
+      <view class="register-tip">
+        <text>还没有账号？</text>
+        <text class="link" bindtap="goToRegister">立即注册</text>
+      </view>
+    </view>
+
+    <!-- 协议 -->
+    <view class="agreement">
+      <text>登录即表示同意</text>
+      <text class="link">《用户协议》</text>
+      <text>和</text>
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

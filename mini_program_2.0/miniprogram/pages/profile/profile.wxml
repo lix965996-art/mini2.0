@@ -1,0 +1,172 @@
+<!--pages/profile/profile.wxml 个人中心页面-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <view class="user-stat">
+          <text class="stat-item">已助农 {{visitHistory.length}} 次</text>
+          <text class="stat-item">节省运费 ¥{{userInfo.savedFee}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 勋章展示 -->
+    <view class="medals-showcase" bindtap="goToBadges">
+      <view class="medal-item" wx:for="{{userInfo.medals}}" wx:key="id">
+        <image class="medal-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="medal-name">{{item.name}}</text>
+      </view>
+      <view class="medal-more">
+        <text>查看全部 ></text>
+      </view>
+    </view>
+
+    <!-- 车牌号管理 -->
+    <view class="car-numbers">
+      <view class="section-header">
+        <text class="section-title">我的车牌号</text>
+        <view class="add-btn" bindtap="showAddCarDialog">
+          <image class="add-icon" src="/images/add.png" mode="aspectFit"></image>
+          <text>添加</text>
+        </view>
+      </view>
+
+      <view class="car-list">
+        <view class="car-item" wx:for="{{userInfo.carNumbers}}" wx:key="*this">
+          <text class="car-number">{{item}}</text>
+          <image class="delete-icon" src="/images/delete.png" mode="aspectFit" data-index="{{index}}" catchtap="deleteCarNumber"></image>
+        </view>
+        <view class="empty-tip" wx:if="{{userInfo.carNumbers.length === 0}}">
+          <text>暂无车牌号，点击上方添加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的预约 -->
+  <view class="reservations card">
+    <view class="section-header" bindtap="goToAllReservations">
+      <text class="section-title">我的预约</text>
+      <view class="header-more">
+        <text>全部</text>
+        <image class="arrow-right" src="/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <!-- 团购管理入口 (新) -->
+    <view class="group-buy-entry" bindtap="goToGroupBuyDashboard">
+      <view class="gb-left">
+        <image class="gb-icon" src="/images/home.png" mode="aspectFit"></image>
+        <view class="gb-text">
+          <text class="gb-title">团长中心</text>
+          <text class="gb-desc">发起拼单，管理我的团购</text>
+        </view>
+      </view>
+      <view class="gb-right">
+        <text class="gb-action">去管理</text>
+        <image class="arrow-right" src="/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="reservation-list">
+      <view class="reservation-item" wx:for="{{reservations}}" wx:key="id" bindtap="goToFarmDetail" data-id="{{item.farmId}}">
+        <view class="reservation-main">
+          <image class="farm-image" src="{{item.coverImage}}" mode="aspectFill"></image>
+          <view class="reservation-detail">
+            <text class="farm-name">{{item.farmName}}</text>
+            <text class="crop-name">{{item.cropName}}</text>
+            <view class="reservation-info">
+              <text class="info-item">{{item.dateTime}}</text>
+              <text class="info-item">预计 {{item.estimatedWeight}}kg</text>
+            </view>
+          </view>
+        </view>
+        <view class="reservation-status {{item.status === 'completed' ? 'completed' : item.status === 'cancelled' ? 'cancelled' : ''}}">
+          {{item.status === 'pending' ? '待前往' : item.status === 'completed' ? '已完成' : '已取消'}}
+        </view>
+      </view>
+
+      <view class="empty-tip" wx:if="{{reservations.length === 0}}">
+        <text>暂无预约记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史访问 -->
+  <view class="history card">
+    <view class="section-header">
+      <text class="section-title">历史访问</text>
+    </view>
+
+    <view class="history-list">
+      <view class="history-item" wx:for="{{visitHistory}}" wx:key="date" bindtap="goToFarmDetail" data-id="{{item.farmId}}">
+        <view class="history-main">
+          <view class="history-farm">{{item.farmName || '未知农场'}}</view>
+          <view class="history-date">{{item.date}}</view>
+        </view>
+        <view class="history-saving">
+          <text>省 ¥{{item.savings}}</text>
+        </view>
+      </view>
+
+      <view class="empty-tip" wx:if="{{visitHistory.length === 0}}">
+        <text>暂无访问记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 环保贡献 -->
+  <view class="eco-contribution card">
+    <view class="section-header">
+      <text class="section-title">环保贡献</text>
+    </view>
+
+    <view class="eco-data">
+      <view class="eco-item">
+        <text class="eco-value">{{carbonReduction}}kg</text>
+        <text class="eco-label">减少碳排放</text>
+      </view>
+      <view class="eco-item">
+        <text class="eco-value">{{fuelSaving}}L</text>
+        <text class="eco-label">节省燃油</text>
+      </view>
+    </view>
+
+    <view class="eco-progress">
+      <view class="progress-header">
+        <text>距离下一枚勋章还差</text>
+        <text>{{nextMedalNeed}}kg 碳减排</text>
+      </view>
+      <progress percent="{{nextMedalProgress}}" stroke-width="8" activeColor="var(--primary-color)" backgroundColor="#E6F2E6" />
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section card">
+    <view class="list-item" bindtap="handleLogout">
+      <view class="list-icon">🚪</view>
+      <view class="list-item-content">
+        <text class="text-body logout-text">退出登录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加车牌号对话框 -->
+  <view class="dialog-mask" wx:if="{{showAddCarDialog}}" bindtap="hideAddCarDialog">
+    <view class="dialog-container" catchtap="preventBubble">
+      <view class="dialog-header">
+        <text class="dialog-title">添加车牌号</text>
+      </view>
+      <view class="dialog-content">
+        <input class="car-input" placeholder="请输入车牌号" value="{{newCarNumber}}" bindinput="onCarNumberInput" maxlength="8" />
+      </view>
+      <view class="dialog-footer">
+        <button class="dialog-btn cancel-btn" bindtap="hideAddCarDialog">取消</button>
+        <button class="dialog-btn confirm-btn" bindtap="confirmAddCarNumber">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<!--components/farm-card/farm-card.wxml-->
+<view class="farm-item card" bindtap="handleTap">
+  <image class="item-image" src="{{farm.images[0] || farm.coverImage || '/images/crop1.png'}}" mode="aspectFill"></image>
+  <view class="item-content">
+    <view class="item-header">
+      <text class="item-title">{{farm.farmName || farm.farmerName}}</text>
+      <view class="distance-info">
+        <image class="location-icon" src="/images/location.png" mode="aspectFit"></image>
+        <text>距离我 {{farm.distanceText || '计算中...'}}</text>
+      </view>
+    </view>
+    
+    <view class="item-tags" wx:if="{{farm.tags && farm.tags.length > 0}}">
+      <text class="tag" wx:for="{{farm.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+    </view>
+    
+    <view class="item-product">
+      <text class="product-name">{{farm.cropName}}</text>
+      <text class="stock-text">{{farm.number ? '库存: ' + farm.number + (farm.unit || '斤') : farm.address}}</text>
+    </view>
+    
+    <view class="item-footer">
+      <view class="price-info">
+        <text class="price">¥{{farm.price || 3.5}}<text class="unit">/{{farm.unit || '斤'}}</text></text>
+        <view class="saving-badge">
+          <text>预计每{{farm.unit || '斤'}}省 ¥1.5</text>
+        </view>
+      </view>
+      <button class="btn-navigate" catchtap="handleNavigate">去这里</button>
+    </view>
+  </view>
+</view>
